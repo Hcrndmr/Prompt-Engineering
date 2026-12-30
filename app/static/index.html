@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mülakat Aynası</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/stil.css">
+</head>
+<body>
+  <header class="ust">
+    <strong>Mülakat Aynası</strong>
+    <button id="kaput-dugme" class="sade" aria-expanded="false" aria-controls="kaput">Kaputun altı</button>
+  </header>
+
+  <div class="duzen">
+    <main>
+      <p id="uyari" class="uyari" role="alert" hidden></p>
+
+      <section id="giris">
+        <h1>Cevabının hangi kısmı <mark>gerçekten işe yarıyor</mark>, gör.</h1>
+        <p class="alt">CV'ni ve başvurduğun ilanı ekle. Sana özel sorular gelsin; her puan, senin cümlelerinden bir kanıta dayansın.</p>
+        <form id="giris-form">
+          <div class="alanlar">
+            <div>
+              <div class="etiket-satiri">
+                <label for="cv">CV metni</label>
+                <label class="dosya">PDF yükle<input type="file" id="cv-dosya" accept="application/pdf"></label>
+              </div>
+              <textarea id="cv" rows="13" required minlength="50" maxlength="20000"></textarea>
+            </div>
+            <div>
+              <div class="etiket-satiri">
+                <label for="ilan">İş ilanı</label>
+                <button type="button" class="sade" id="ornek">Örnekle doldur</button>
+              </div>
+              <textarea id="ilan" rows="13" required minlength="50" maxlength="20000"></textarea>
+            </div>
+          </div>
+          <div class="eylem">
+            <label for="adet">Soru sayısı</label>
+            <select id="adet"><option>3</option><option selected>5</option><option>7</option></select>
+            <button class="ana" type="submit">Mülakata başla</button>
+          </div>
+          <p class="not">Yazdıkların işlenmek üzere Gemini API'ye gönderilir, bu uygulamada diske kaydedilmez. Ücretsiz sürümde Google bu verileri ürünlerini geliştirmek için kullanabilir. Ad, telefon ve adres gibi kişisel bilgileri çıkar.</p>
+        </form>
+      </section>
+
+      <section id="mulakat" hidden>
+        <details id="analiz" class="analiz"><summary></summary><ul></ul></details>
+        <div id="tutanak"></div>
+        <form id="cevap-form">
+          <p id="soru-ust" class="soru-ust"></p>
+          <h2 id="soru" tabindex="-1"></h2>
+          <p id="neden" class="not"></p>
+          <label for="cevap">Cevabın</label>
+          <textarea id="cevap" rows="7" required maxlength="6000"></textarea>
+          <div class="eylem"><button class="ana" type="submit">Cevabı gönder</button></div>
+        </form>
+        <div id="bitti" class="eylem" hidden><button class="ana" id="rapor-dugme">Kapanış raporunu hazırla</button></div>
+      </section>
+
+      <section id="rapor" hidden></section>
+      <p id="bekle" class="bekle" role="status" hidden></p>
+    </main>
+
+    <aside id="kaput" hidden aria-label="Kaputun altı">
+      <h2>Kaputun altı</h2>
+      <p class="not">Her model çağrısı, kullandığı teknikler ve tam prompt'u.</p>
+      <div id="izler"><p class="not">Henüz çağrı yok.</p></div>
+    </aside>
+  </div>
+  <script src="/static/uygulama.js"></script>
+</body>
+</html>

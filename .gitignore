@@ -1,0 +1,5 @@
+.env
+degerlendirme/sonuclar/ara_kayit.json
+.venv/
+__pycache__/
+.pytest_cache/
