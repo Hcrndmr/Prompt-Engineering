@@ -1,6 +1,6 @@
 # Mülakat Aynası: Proje Raporu
 
-**Hazırlayan:** [Hicran Demir], [1306220039]
+**Hazırlayan:** Hicran Demir, 1306220039
 **Ders sorumlusu:** Doç. Dr. M. Erdem İsenkul
 **Tarih:** Aralık 2026
 
@@ -165,24 +165,33 @@ Senaryo bazında ortalama puanlar (aralık dışı olanlar ⚠ ile işaretli):
 
 Testler geliştirme sırasında gerçek bir hata yakaladı: Türkçe küçük harf kuralı `EXPLAIN` kelimesini `explaın`, `API` kelimesini `apı` yapıyor, doğru alıntılar reddediliyordu. Karşılaştırmada `ı` ve `i` aynı harf sayılarak düzeltildi.
 
+### 6.5 Uçtan uca denemede bulunan sorunlar
+
+Uygulama gerçek modelle beş soruluk bir mülakatta denendi. Akış kapanış raporuna kadar çalıştı ve zayıf cevaplardan sonra takip sorusu geldi. İki sorun görüldü:
+
+- **Yanlış ölçek:** Koddan gelen genel ortalama 8/100 iken model rapor metnine "8/40" yazdı ve düşük puana rağmen "harika bir mülakat" dedi. Neden, `puan_ozeti` aracının ölçeği belirtmemesiydi. Aracın çıktısına ölçek, `4_rapor.md` prompt'una iki kural eklendi. Ekrandaki büyük puan koddan geldiği için bu hatadan etkilenmedi.
+- **Evet/hayır soruları:** Prompt yasakladığı halde model iki kez "... mı?" ile biten soru sordu. Bu düzeltilmedi; ileride soruyu kodla denetleyip gerekirse yeniden ürettirmek denenebilir.
+
 ## 7. Sınırlar
 
 - Beklenen puan aralıkları bağımsız uzmanlarca değil, proje kapsamında belirlendi. 16 senaryo genelleme için azdır.
 - Alıntı denetimi cümlenin cevapta geçtiğini kanıtlar, puanın doğru olduğunu kanıtlamaz.
 - Uygulama adayın söylediğinin gerçek olup olmadığını bilemez.
 - Oturumlar bellekte tutulur, sunucu yeniden başlarsa kaybolur.
-- Ücretsiz API sürümünde gönderilen veriler sağlayıcı tarafından ürün geliştirmede kullanılabilir. Bu yüzden testlerde yalnızca kurgusal CV ve cevaplar kullanıldı.
+- Ücretsiz API sürümünde gönderilen veriler sağlayıcı tarafından ürün geliştirmede kullanılabilir. Bu yüzden prompt karşılaştırma testinde yalnızca kurgusal cevaplar kullanıldı.
 
 ## 8. Yapay zekâ araçlarının kullanımı
 
-Kod, prompt taslakları, test senaryoları ve bu raporun taslağı Claude ile birlikte hazırlandı. [Proje konusunu (mülakat simülatörü) ve kullanılacak teknolojiyi (FastAPI, HTML/JS) ben seçtim. Projeyi önce Claude API ile planladım, ücretsiz kullanılabilmesi için Gemini API'ye geçme kararını verdim. GitHub deposunu ve Codespaces ortamını kurdum, API anahtarını tanımladım. 96 çağrılık prompt karşılaştırma testini gerçek modelle çalıştırdım ve sonuçları depoya ekledim.]
+Kod, prompt taslakları, test senaryoları ve bu raporun taslağı Claude ile birlikte hazırlandı. Proje konusunu (mülakat simülatörü) ve kullanılacak teknolojiyi (FastAPI, HTML/JS) ben seçtim. Projeyi önce Claude API ile planladım, ücretsiz kullanılabilmesi için Gemini API'ye geçme kararını verdim. GitHub deposunu ve Codespaces ortamını kurdum, API anahtarını tanımladım. 96 çağrılık prompt karşılaştırma testini gerçek modelle çalıştırdım ve sonuçları depoya ekledim. Uygulamayı beş soruluk bir mülakatla kapanış raporuna kadar denedim (9. bölüm).
 
 ## 9. Ekran görüntüleri
 
-Görüntüler, uygulamanın gerçek modelle ve kurgusal örnek CV ile çalıştırılmasından alınmıştır.
+Görüntüler, uygulamanın gerçek modelle Cloud Engineer rolü için çalıştırılmasından alınmıştır. Kapanış raporu görüntüsü, 6.5'te anlatılan düzeltmeden öncesine aittir.
 
 **Cevap değerlendirme**
 
-![Cevap değerlendirme](ekranlar/cevap.png)**Kapanış raporu**
+![Cevap değerlendirme](ekranlar/cevap.png)
+
+**Kapanış raporu**
 
 ![Kapanış raporu](ekranlar/rapor.png)

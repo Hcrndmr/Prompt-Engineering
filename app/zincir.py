@@ -158,7 +158,8 @@ def puan_ozeti(turlar):
 def arac_calistirici(turlar):
     def calistir(ad, girdi):
         if ad == "puan_ozeti":
-            return json.dumps(puan_ozeti(turlar), ensure_ascii=False)
+            olcek = "genel ve soru_puanlari 100 üzerinden, kriter_ortalamalari 5 üzerindendir"
+            return json.dumps({"olcek": olcek, **puan_ozeti(turlar)}, ensure_ascii=False)
         if ad == "tur_getir":
             no = int(girdi["soru_no"])
             if not 1 <= no <= len(turlar):

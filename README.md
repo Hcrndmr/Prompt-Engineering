@@ -2,7 +2,7 @@
 
 CV'ye ve iş ilanına göre Türkçe mülakat yapan, her puanı adayın kendi cümlesinden bir kanıta dayandıran web uygulaması.
 
-**Hazırlayan:** [Hicran Demir], [1306220039]
+**Hazırlayan:** Hicran Demir, 1306220039
 **Ders sorumlusu:** Doç. Dr. M. Erdem İsenkul
 
 ## Ne yapar?
