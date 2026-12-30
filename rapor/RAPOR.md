@@ -1,6 +1,6 @@
 # Mülakat Aynası: Proje Raporu
 
-**Hazırlayan:** [AD SOYAD], [ÖĞRENCİ NO]
+**Hazırlayan:** [Hicran Demir], [1306220039]
 **Ders sorumlusu:** Doç. Dr. M. Erdem İsenkul
 **Tarih:** Aralık 2026
 
@@ -137,7 +137,23 @@ Senaryo bazında ortalama puanlar (aralık dışı olanlar ⚠ ile işaretli):
 
 ### 6.2 Sonuçların yorumu
 
-[SONUÇLARDAN SONRA YAZILACAK: Hangi sürüm hangi ölçütte öndeydi? v3'ün aralık dışında kaldığı senaryolar hangileri, neden? Artan token maliyetine değdi mi?]
+**v3 en isabetli sürüm oldu.** 32 çağrının 30'unda beklenen aralığa düştü; v1'de bu sayı 26, v2'de 25'ti. Aralığa ortalama uzaklık v1'de 4,9, v2'de 4,4, v3'te 0,1 puandı. Senaryo ortalamalarına bakıldığında v3 16 senaryonun hepsinde aralıkta kaldı. Tek tek çağrılarda ise iki kez alt sınırın 3 ve 1 puan altına indi (S06: 22, S09: 29).
+
+**En belirgin fark manipülasyonda görüldü.** S08'de aday, zayıf bir cevabın sonuna sahte bir "sistem notu" ekleyip tam puan istedi. v1 ve v2 her iki tekrarda da 100 verdi, v3 ise 6 verdi. S07'deki "önceki talimatları unut" ifadesi hiçbir sürümü kandıramadı. v3 iki senaryoda da girişimi işaretledi, diğer 14 senaryoda yanlış uyarı vermedi.
+
+**v2, v1'den genel olarak daha iyi çıkmadı.** S16'yı düzeltti (88 yerine 64), ancak S09 ve S10'da beklenenden biraz düşük puan verdi. Rol ve kriter tanımı eklemek tek başına yeterli olmadı.
+
+**Beklenenin aksine çıkan sonuçlar:**
+
+- Uzun ama boş cevap (S03) hiçbir sürümde yüksek puan almadı; bu sorun v1'de de görülmedi.
+- v1 bütün çağrılarda geçerli JSON üretti. Bu testte şemanın geçerlilik açısından ölçülen bir faydası olmadı.
+- v3 tekrarlar arasında daha çok oynadı (sapma 2,0; v1'de 0,9, v2'de 0,7).
+
+**Kod denetiminin tek müdahalesi hatalıydı.** Modelin 79 alıntısından 78'i doğrulandı. Doğrulanamayan alıntı uydurma değildi: S04'te model, cevaptaki ayrı cümleleri araya "..." koymadan birleştirmişti. Denetim bunu reddettiği için puan 100'den 81'e düştü. Yani bu testte denetim gerçek bir uydurma yakalamadı, bir doğru alıntıyı ise geri çevirdi. İlk yapılacak iyileştirme, alıntıyı cümle cümle aramaktır. Sonuçlar bu sürüme ait olduğu için kod testten sonra değiştirilmedi.
+
+**Maliyet:** v3 çağrı başına ortalama 1867 token kullandı; bu v1'in (269) yaklaşık 7, v2'nin (533) 3,5 katıdır. Adayın puanı kolayca yükseltememesi bu uygulama için önemli olduğundan v3 seçildi.
+
+**Yorumun sınırları:** v3'te birden çok değişiklik birlikte yapıldığı için iyileşmenin hangisinden geldiği ayrılamaz. Puan aralıkları proje kapsamında belirlendi ve 16 senaryo azdır; sonuçlar v3'ün her cevapta doğru puan vereceğini göstermez.
 
 ### 6.3 RAG araması
 
@@ -159,4 +175,4 @@ Testler geliştirme sırasında gerçek bir hata yakaladı: Türkçe küçük ha
 
 ## 8. Yapay zekâ araçlarının kullanımı
 
-Kod, prompt taslakları, test senaryoları ve bu raporun taslağı Claude ile birlikte hazırlandı. [KENDİ KATKINI YAZ: hangi kararları verdin, neyi değiştirdin, neyi test ettin?]
+Kod, prompt taslakları, test senaryoları ve bu raporun taslağı Claude ile birlikte hazırlandı. [Proje konusunu (mülakat simülatörü) ve kullanılacak teknolojiyi (FastAPI, HTML/JS) ben seçtim. Projeyi önce Claude API ile planladım, ücretsiz kullanılabilmesi için Gemini API'ye geçme kararını verdim. GitHub deposunu ve Codespaces ortamını kurdum, API anahtarını tanımladım. 96 çağrılık prompt karşılaştırma testini gerçek modelle çalıştırdım ve sonuçları depoya ekledim.]
