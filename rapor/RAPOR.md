@@ -176,3 +176,13 @@ Testler geliştirme sırasında gerçek bir hata yakaladı: Türkçe küçük ha
 ## 8. Yapay zekâ araçlarının kullanımı
 
 Kod, prompt taslakları, test senaryoları ve bu raporun taslağı Claude ile birlikte hazırlandı. [Proje konusunu (mülakat simülatörü) ve kullanılacak teknolojiyi (FastAPI, HTML/JS) ben seçtim. Projeyi önce Claude API ile planladım, ücretsiz kullanılabilmesi için Gemini API'ye geçme kararını verdim. GitHub deposunu ve Codespaces ortamını kurdum, API anahtarını tanımladım. 96 çağrılık prompt karşılaştırma testini gerçek modelle çalıştırdım ve sonuçları depoya ekledim.]
+
+## 9. Ekran görüntüleri
+
+Görüntüler, uygulamanın gerçek modelle ve kurgusal örnek CV ile çalıştırılmasından alınmıştır.
+
+**Cevap değerlendirme**
+
+![Cevap değerlendirme](ekranlar/cevap.png)**Kapanış raporu**
+
+![Kapanış raporu](ekranlar/rapor.png)
